@@ -1,0 +1,171 @@
+<%layout("layouts/boilerplate")%>
+    <style>
+        #filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding: 1rem 0;
+        }
+
+        .filter {
+            text-decoration: none;
+            color: black;
+            text-align: center;
+            padding: 0.75rem;
+            border-radius: 12px;
+            opacity: 0.7;
+            transition: all 0.3s ease;
+            min-width: 90px;
+        }
+
+        .filter:hover {
+            opacity: 1;
+            background-color: #f8f9fa;
+            transform: translateY(-3px);
+        }
+
+        .filter p {
+            margin: 0.3rem 0 0 0;
+            font-size: 0.85rem;
+        }
+
+        .filter i {
+            font-size: 1.2rem;
+        }
+
+
+
+        .tax-info {
+            display: none;
+        }
+    </style>
+
+    <div class="d-flex justify-content-between align-items-center mt-3 mb-3">
+
+        <button class="btn btn-outline-dark " type="button" data-bs-toggle="collapse" data-bs-target="#filtersCollapse">
+            <i class="fa-solid fa-filter"></i>
+            Filters
+        </button>
+
+        <div class="btn btn-outline-dark rounded d-flex align-items-center">
+            <div class="form-check form-switch mb-0">
+                <input class="form-check-input me-2" type="checkbox" id="taxSwitch">
+                <label class="form-check-label" for="taxSwitch">
+                    Display Total After Taxes
+                </label>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="collapse " id="filtersCollapse">
+
+        <div id="filters">
+
+            <a href="/listings" class="filter">
+                <div><i class="fa-solid fa-house"></i></div>
+                <p>All</p>
+            </a>
+
+            <a href="/listings/filter/Trending" class="filter">
+                <div><i class="fa-solid fa-fire"></i></div>
+                <p>Trending</p>
+            </a>
+
+            <a href="/listings/filter/Rooms" class="filter">
+                <div><i class="fa-solid fa-bed"></i></div>
+                <p>Rooms</p>
+            </a>
+
+            <a href="/listings/filter/Iconic Cities" class="filter">
+                <div><i class="fa-solid fa-mountain-city"></i></div>
+                <p>Cities</p>
+            </a>
+
+            <a href="/listings/filter/Mountains" class="filter">
+                <div><i class="fa-solid fa-mountain"></i></div>
+                <p>Mountains</p>
+            </a>
+
+            <a href="/listings/filter/Castles" class="filter">
+                <div><i class="fa-brands fa-fort-awesome"></i></div>
+                <p>Castles</p>
+            </a>
+
+            <a href="/listings/filter/Amazing Pools" class="filter">
+                <div><i class="fa-solid fa-person-swimming"></i></div>
+                <p>Pools</p>
+            </a>
+
+            <a href="/listings/filter/Camping" class="filter">
+                <div><i class="fa-solid fa-campground"></i></div>
+                <p>Camping</p>
+            </a>
+
+            <a href="/listings/filter/Farms" class="filter">
+                <div><i class="fa-solid fa-tractor"></i></div>
+                <p>Farms</p>
+            </a>
+
+            <a href="/listings/filter/Arctic" class="filter">
+                <div><i class="fa-regular fa-snowflake"></i></div>
+                <p>Arctic</p>
+            </a>
+
+        </div>
+
+    </div>
+    <div class="row row-cols-lg-3  row-cols-md-2 row-cols-sm-1 mt-3">
+
+        <% for(let listing of allListings){ %>
+            <a href="/listings/<%=listing._id%>" class="listing-link">
+                <div class="card col listing-card">
+                    <img src="<%=listing.image.url%>" class="card-img-top" alt="listing_image" style="height:20rem" />
+
+
+                    <div class="card-img-overlay">
+
+                    </div>
+
+
+                    <div class="card-body">
+                        <p class="card-text">
+                            <b>
+                                <%= listing.title %>
+                            </b>
+                            <br>
+
+                            &#8377;<%=listing.price.toLocaleString("en-IN") %> / night
+
+
+                                <span class="tax-info">
+                                    &nbsp; | &nbsp;
+                                    &#8377;<%= Math.round(listing.price * 1.18).toLocaleString("en-IN") %>
+                                        total after taxes
+                                </span>
+                        </p>
+                    </div>
+                </div>
+            </a>
+            <% } %>
+
+    </div>
+
+    <script>
+        let taxSwitch = document.getElementById("taxSwitch");
+
+        taxSwitch.addEventListener("change", () => {
+
+            let taxInfo = document.querySelectorAll(".tax-info");
+
+            for (info of taxInfo) {
+
+                if (taxSwitch.checked) {
+                    info.style.display = "inline";
+                } else {
+                    info.style.display = "none";
+                }
+
+            }
+        });
+    </script>

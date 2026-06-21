@@ -1,0 +1,86 @@
+<%layout("layouts/boilerplate")%>
+  <style>
+    .tax-info {
+      display: none;
+    }
+  </style>
+
+  <% if (listings.length === 0) { %>
+
+    <div class="text-center mt-5">
+        <h3>No favorites yet ❤️</h3>
+        <p>Start exploring and save listings you like!</p>
+        <a href="/listings" class="btn btn-dark mt-2">
+            Explore Listings
+        </a>
+    </div>
+
+<% } else { %>
+
+  <div class="d-flex justify-content-end align-items-center mt-3 mb-3">
+
+    <div class="btn btn-outline-dark rounded d-flex align-items-center">
+      <div class="form-check form-switch mb-0">
+        <input class="form-check-input me-2" type="checkbox" id="taxSwitch">
+        <label class="form-check-label" for="taxSwitch">
+          Display Total After Taxes
+        </label>
+      </div>
+    </div>
+
+  </div>
+
+
+  <div class="row row-cols-lg-3  row-cols-md-2 row-cols-sm-1 mt-3">
+
+    <% for(let listing of listings){ %>
+      <a href="/listings/<%=listing._id%>" class="listing-link">
+        <div class="card col listing-card">
+          <img src="<%=listing.image.url%>" class="card-img-top" alt="listing_image" style="height:20rem" />
+
+
+          <div class="card-img-overlay">
+
+          </div>
+
+
+          <div class="card-body">
+            <p class="card-text">
+              <b>
+                <%= listing.title %>
+              </b>
+              <br>
+
+              &#8377;<%=listing.price.toLocaleString("en-IN") %> / night
+
+
+                <span class="tax-info">
+                  &nbsp; | &nbsp;
+                  &#8377;<%= Math.round(listing.price * 1.18).toLocaleString("en-IN") %>
+                    total after taxes
+                </span>
+            </p>
+          </div>
+        </div>
+      </a>
+      <% } %>
+
+  </div>
+
+  <% } %>
+
+  <script>
+    const taxSwitch = document.getElementById("taxSwitch");
+
+if (taxSwitch) {
+    taxSwitch.addEventListener("change", () => {
+        let taxInfo = document.querySelectorAll(".tax-info");
+
+        for (let info of taxInfo) {
+            info.style.display =
+                taxSwitch.checked ? "inline" : "none";
+        }
+    });
+}
+
+</script>
